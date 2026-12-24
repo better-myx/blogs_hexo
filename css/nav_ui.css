@@ -1,0 +1,298 @@
+/* =========================================================
+   nav_ui.css (优化版 - 紧凑按钮间距 + 移动端图标调整)
+   只管：导航栏布局（三段式）、菜单图标尺寸、右侧工具区、搜索按钮修复
+   不要在这里写文章页/目录风车/正文装饰
+   ========================================================= */
+
+/* ============ 1) 三段式导航布局（桌面端） ============ */
+@media screen and (min-width: 900px) {
+  #nav {
+    display: flex;
+    align-items: center;
+  }
+
+  /* 左：标题区 */
+  #nav #blog-info {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-right: 12px;
+    min-width: 0;
+  }
+
+  /* 增大站点标题字体 */
+  #nav #blog-info .site-name {
+    font-size: 1.3em;
+    font-weight: 600;
+  }
+
+  /* 中：菜单 + 右侧工具的容器 */
+  #nav #menus {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* 中：主题生成的菜单项容器（menu_item.pug 生成 .menus_items） */
+  #nav #menus .menus_items {
+    display: flex !important;
+    align-items: center;
+    justify-content: center; /* 中间菜单居中 */
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* 右：工具区靠右 - 减小间距从 16px 到 8px */
+  #nav #menus .nav-right-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin-left: 16px;
+    white-space: nowrap;
+  }
+
+  /* 桌面端隐藏汉堡按钮 - 使用更强的选择器 */
+  #nav #menus .nav-right-tools #toggle-menu,
+  #nav #toggle-menu {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 修正搜索按钮与右边的间距 */
+  #nav #search-button {
+    margin-right: 0 !important;
+  }
+}
+
+/* ============ 2) 移动端：显示汉堡按钮并使用 iconfont ============ */
+@media screen and (max-width: 899px) {
+  /* 右侧工具区显示 - 减小移动端间距从 0.8rem 到 0.5rem */
+  #nav #menus .nav-right-tools {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+  }
+
+  /* 显示汉堡菜单按钮（移动端） */
+  #toggle-menu {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* 汉堡按钮内的 svg 图标样式 - ⭐ 缩小尺寸从 1.5em 到 1.3em */
+  #toggle-menu .site-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  #toggle-menu svg.menu-svg-icon {
+    width: 1.3em !important;  /* 从 1.5em 改为 1.3em */
+    height: 1.3em !important;  /* 从 1.5em 改为 1.3em */
+    vertical-align: middle;
+    display: block;
+  }
+
+  /* 让右侧图标大小一致且居中对齐 - ⭐ 同步调整为 1.3em */
+  #nav #menus .nav-right-tools a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  #nav #menus .nav-right-tools svg.menu-svg-icon {
+    width: 1.3em !important;  /* 从 1.5em 改为 1.3em */
+    height: 1.3em !important;  /* 从 1.5em 改为 1.3em */
+    vertical-align: middle;
+    display: block;
+  }
+
+  /* 修正：搜索按钮在移动端显示 */
+  #nav #search-button,
+  #nav #search-button .site-page.social-icon.search {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 关闭搜索按钮的伪元素 */
+  #nav #search-button::before,
+  #nav #search-button::after,
+  #nav #search-button a.search::before,
+  #nav #search-button a.search::after,
+  #nav #search-button .search::before,
+  #nav #search-button .search::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* 移动端搜索按钮的 svg 尺寸 - ⭐ 同步调整为 1.3em */
+  #nav #search-button svg.menu-svg-icon {
+    width: 1.3em !important;  /* 从 1.5em 改为 1.3em */
+    height: 1.3em !important;  /* 从 1.5em 改为 1.3em */
+    vertical-align: middle;
+    display: block;
+  }
+}
+
+/* ============ 3) 菜单 iconfont 图标尺寸（给 menu_icons_injector.js 用） ============ */
+#nav .menus_items svg.menu-svg-icon {
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: -0.2em;
+  overflow: hidden;
+  flex: 0 0 auto;
+  margin-right: .35em;
+}
+
+/* 让菜单链接内图标+文字对齐 */
+#nav .menus_items .menus_item > a,
+#nav .menus_items .menus_item_child a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.05em;
+  font-weight: 500;
+}
+
+/* ============ 4) 右侧工具区图标尺寸统一 - 减小左右内边距 ============ */
+#nav #menus .nav-right-tools a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 .15rem; /* 从 .3rem 改为 .15rem */
+}
+
+#nav #menus .nav-right-tools svg.menu-svg-icon {
+  width: 1.6em;
+  height: 1.6em;
+  vertical-align: -0.15em;
+  overflow: hidden;
+}
+
+/* ============ 5) 修复：搜索按钮被主题伪元素/样式撑大 ============ */
+#nav #search-button,
+#nav #search-button .site-page.social-icon.search {
+  display: inline-flex !important;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* 关掉伪元素横线/背景 */
+#nav #search-button::before,
+#nav #search-button::after,
+#nav #search-button a.search::before,
+#nav #search-button a.search::after,
+#nav #search-button .search::before,
+#nav #search-button .search::after,
+#nav #search-button .site-page.social-icon.search::before,
+#nav #search-button .site-page.social-icon.search::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 搜索按钮 svg 尺寸 */
+#nav #search-button svg.menu-svg-icon {
+  width: 1.6em !important;
+  height: 1.6em !important;
+  vertical-align: -0.15em;
+}
+
+
+/* ===== 站点标题变房子按钮 ===== */
+
+/* 1. 基础布局 */
+a.nav-site-title {
+  display: inline-flex !important;
+  align-items: center;
+  border-radius: 10px;
+  padding: 5px 12px;
+  position: relative;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  overflow: visible;
+}
+
+/* 2. 站点名——默认正常显示 */
+a.nav-site-title .site-name {
+  display: inline-block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: opacity 0.1s ease;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. 房子图标——默认隐藏 */
+a.nav-site-title .nav-home-icon {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  font-size: 16px !important;
+  width: auto !important;
+  color: #fff !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.1s ease, transform 0.1s ease;
+  z-index: 2;
+}
+
+/* 4. 仅在真正有鼠标的设备上启用 hover（解决移动端 sticky hover 问题） */
+@media (hover: hover) {
+  #blog-info:hover a.nav-site-title {
+    background: var(--theme-color) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+  #blog-info:hover a.nav-site-title .site-name {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    text-shadow: none !important;
+  }
+  #blog-info:hover a.nav-site-title .nav-home-icon {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* 5. 手机端点击激活（JS 控制的 mobile-active） */
+#blog-info.mobile-active a.nav-site-title {
+  background: var(--theme-color) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+#blog-info.mobile-active a.nav-site-title .site-name {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  text-shadow: none !important;
+}
+#blog-info.mobile-active a.nav-site-title .nav-home-icon {
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 6. 夜间模式 */
+html[data-theme="dark"] #blog-info.mobile-active a.nav-site-title,
+html[data-theme="dark"] #blog-info:hover a.nav-site-title {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}

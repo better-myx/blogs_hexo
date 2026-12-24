@@ -1,0 +1,149 @@
+/* 夜间模式切换动画样式 */
+.Cuteen_DarkSky,
+.Cuteen_DarkSky:before {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 88888888;
+}
+.Cuteen_DarkSky {
+  background: linear-gradient(to top, #f8cd71 0, #5bfde9 80%);
+}
+.Cuteen_DarkSky:before {
+  transition: 2s ease all;
+  opacity: 0;
+  background: linear-gradient(to top, #30cfd0 0, #330867 100%);
+}
+[data-theme="dark"] .Cuteen_DarkSky:before {
+  opacity: 1;
+}
+.Cuteen_DarkPlanet {
+  z-index: 99999999;
+  position: fixed;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  animation: CuteenPlanetMove 2s cubic-bezier(0.7, 0, 0, 1);
+  transform-origin: center bottom;
+}
+@keyframes CuteenPlanetMove {
+  0% { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+.Cuteen_DarkPlanet #sun {
+  position: absolute;
+  border-radius: 100%;
+  left: 44%;
+  top: 30%;
+  height: 6rem;
+  width: 6rem;
+  background: #ffee94;
+  box-shadow: 0 0 40px #ffee94;
+}
+.Cuteen_DarkPlanet #moon {
+  position: absolute;
+  border-radius: 100%;
+  left: 44%;
+  top: 30%;
+  height: 6rem;
+  width: 6rem;
+  box-shadow: -1.8em 1.8em 0 0.2em #fff;
+}
+.icon-V {
+  padding: 5px;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   Snackbar 弹窗统一样式
+   - 颜色：读取 beautify_settings.js 的 --theme-color
+   - 圆角：统一 16px
+   - 宽度：根据文本内容自适应
+   - 字体：继承博客全局字体
+   ========================================================= */
+
+/* 弹窗主体 */
+.snackbar-container.copy-success-toast {
+    background-color: var(--theme-color) !important;
+    color: #ffffff !important;
+
+    /* 圆角 */
+    border-radius: 16px !important;
+
+    /* 宽度自适应 */
+    width: max-content !important;
+    min-width: unset !important;
+    max-width: min(85vw, 360px) !important;
+
+    /* 内边距 */
+    padding: 10px 18px !important;
+
+    /* 防止文字撑开 */
+    box-sizing: border-box !important;
+    white-space: normal !important;
+
+    /* 字体 */
+    font-family: var(--global-font) !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+
+    /* 不改变原有弹出动画 */
+}
+
+/* 弹窗内部元素 */
+.snackbar-container.copy-success-toast * {
+    font-family: var(--global-font) !important;
+}
+
+/* 隐藏 Dismiss 按钮 */
+.snackbar-container.copy-success-toast .action {
+    display: none !important;
+}
+
+/* 日夜模式提醒内容布局 */
+.copy-success-toast .custom-toast-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    white-space: normal !important;
+}
+
+/* 日夜模式提醒标题 */
+.copy-success-toast .custom-toast-title {
+    display: block;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+}
+
+/* 日夜模式提醒正文 */
+.copy-success-toast .custom-toast-desc {
+    display: block;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+}
+
+/* ============ Snackbar 移动端适配 ============ */
+@media screen and (max-width: 768px) {
+    .snackbar-container.copy-success-toast {
+        max-width: calc(100vw - 32px) !important;
+        padding: 9px 15px !important;
+        border-radius: 14px !important;
+        font-size: 15px !important;
+    }
+
+    .copy-success-toast .custom-toast-title {
+        font-size: 17px !important;
+    }
+
+    .copy-success-toast .custom-toast-desc {
+        font-size: 14px !important;
+    }
+}

@@ -1,0 +1,92 @@
+/* ====================================
+   移动端：首页才把 PC 右侧栏放到文章列表下面
+   其它页面：移动端隐藏右侧栏（避免全站都出现在底部）
+   依赖：#body-wrap.is-home
+   ==================================== */
+
+   @media screen and (max-width: 800px) {
+
+    /* ✅ 非首页：直接隐藏 aside（解决“所有页面底部都有右侧栏”） */
+    #body-wrap:not(.is-home) #aside-content .card-widget:not(#card-toc){
+      display: none !important;
+    }
+    /* 确保目录卡片可用 */
+    #body-wrap:not(.is-home) #aside-content #card-toc {
+      display: block !important;
+    } 
+    /* ✅ 首页：允许显示 aside */
+    #body-wrap.is-home #aside-content {
+      display: block !important;
+      width: 100% !important;
+      margin-top: 16px !important;
+    }
+  
+    /* ✅ 仅首页：先文章后侧栏 */
+    #body-wrap.is-home #content-inner {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+  
+    #body-wrap.is-home #recent-posts {
+      order: 1 !important;
+    }
+  
+    #body-wrap.is-home #aside-content {
+      order: 2 !important;
+    }
+  
+    /* ✅ 仅首页：取消 sticky，避免手机端怪定位 */
+    #body-wrap.is-home #aside-content .sticky_layout,
+    #body-wrap.is-home #aside-content .sticky_layout .sticky_layout__content {
+      position: static !important;
+      top: auto !important;
+    }
+  
+    /* 卡片间距 */
+    #body-wrap.is-home #aside-content .card-widget {
+      margin-top: 16px !important;
+    }
+  }
+
+  /* =========================
+ * TOC 目录跟随主题色
+ * ========================= */
+
+/* 当前激活项（你截图里那条青色背景） */
+#aside-content #card-toc .toc-content .toc-link.active {
+  background: var(--theme-color) !important;
+  color: #fff !important;
+  border-radius: 6px;
+}
+
+/* 激活项的序号（有的版本序号是单独的 span） */
+#aside-content #card-toc .toc-content .toc-link.active .toc-number {
+  color: #fff !important;
+}
+
+/* 悬停效果也跟随主题色（可选） */
+#aside-content #card-toc .toc-content .toc-link:hover {
+  background: color-mix(in srgb, var(--theme-color) 22%, transparent) !important;
+  border-radius: 6px;
+}
+
+/* 目录标题旁边的小条/强调色（不同版本 class 可能略有差异，保底写一下） */
+#aside-content #card-toc .card-info::before,
+#aside-content #card-toc .item-headline::before {
+  background: var(--theme-color) !important;
+}
+
+
+/* =========================
+   文本选区高亮跟随主题色（::selection）
+   ========================= */
+::selection {
+  background: color-mix(in srgb, var(--theme-color) 50%, transparent) !important;
+  color: #000 !important;
+}
+
+/* 深色模式下选区文字用白色更清晰 */
+html[data-theme="dark"] ::selection {
+  background: color-mix(in srgb, var(--theme-color) 40%, transparent) !important;
+  color: #fff !important;
+}
